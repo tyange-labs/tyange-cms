@@ -2,5 +2,5 @@
   "semi": false,
   "singleQuote": true,
   "trailingComma": "all",
-  "ignorePatterns": [".forgejo/**", ".vscode/**"]
+  "ignorePatterns": [".github/**", ".vscode/**"]
 }

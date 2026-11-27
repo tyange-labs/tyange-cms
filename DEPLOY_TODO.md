@@ -21,8 +21,8 @@ CMS 접근 제한을 nginx basic auth → Tailscale로 옮기면서(2026-09, `CL
 
 ## tyange-cms-api (별도 저장소)
 
-- [ ] Forgejo 저장소 Settings → Secrets에서 `JWT_REFRESH_SECRET` 삭제
-  - refresh token 제거(2026-09)로 미사용. 코드·`.forgejo/workflows/deploy.yml`에선 이미 뺐다.
+- [x] Forgejo 저장소 Settings → Secrets에서 `JWT_REFRESH_SECRET` 삭제
+  - Forgejo 서버를 내려서(2026-11) 해당 없음. GitHub secret에도 남아 있지 않은지 확인할 것.
 - [ ] `src/main.rs` CORS 목록에서 `https://cms.tyange.com` 제거
   - 미사용(브라우저는 Nuxt 서버 라우트하고만 통신). 무해해서 방치 중 — 다음 cms-api 작업 때.
 - [ ] `USER_AUTH_TODO.md`의 "Add refresh-token flow / `POST /refresh`" 항목 폐기

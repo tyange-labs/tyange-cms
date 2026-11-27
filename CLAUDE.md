@@ -162,6 +162,8 @@ ID/비번 로그인은 **앱 세션 계층**이고, 그 위에 **네트워크 �
   없는 host 라벨을 가리킴(tyange-dev와 동일 패턴). **Forgejo 쪽 secrets/vars는 자동으로
   안 넘어와서 웹 UI에서 다시 등록해야 하고, 저장소 Settings → Units → Overview에서
   Actions 체크박스도 켜야 워크플로가 인식된다** — 둘 다 아직 확인 안 함
+- (2026-11) 배포는 다시 GitHub Actions(`.github/workflows/deploy.yml`)다. Forgejo 서버(`git.tyange.com`)를
+  내리면서 `.forgejo/workflows`를 지웠다. 위 Forgejo 이야기는 옛 기록이다.
 - 포트폴리오 에디터를 Reka UI로 확장 (2026-09): 5개 섹션을 `Tabs`로 묶고, Featured
   Projects/Career(회사·세부 항목 3단 중첩까지)를 `<details>`에서 `Accordion`으로,
   Stack 필드를 textarea+줄바꿈 파싱에서 `TagsInput`으로, 수동 저장 성공 알림을
@@ -213,8 +215,8 @@ ESLint(`@antfu/eslint-config` + `eslint-plugin-format`) 대신 Rust 기반 `oxli
   섀도잉)나 `no-underscore-dangle`(`_data` 같은 의도적 미사용 변수명) 같은 이 코드베이스의 기존
   관례를 전부 새 에러로 잡아내서 노이즈가 컸다.
 - `.oxfmtrc.json`: `semi: false`, `singleQuote: true`, `trailingComma: "all"` — 기존 antfu 스타일과
-  맞춤. `.vue` 파일도 포맷 대상이다. `ignorePatterns`로 `.forgejo/**`(CI 워크플로 옮긴 뒤로
-  경로 변경, 예전엔 `.github/**`), `.vscode/**`는 제외했다 —
+  맞춤. `.vue` 파일도 포맷 대상이다. `ignorePatterns`로 `.github/**`(CI 워크플로),
+  `.vscode/**`는 제외했다 —
   oxfmt는 YAML/JSONC도 공식 지원 언어라 버그가 아니라 의도된 동작이지만(실제로 워크플로 yml의
   따옴표 스타일까지 바꿔버림), CI 워크플로나 에디터 설정까지 자동 포맷 대상에 넣는 건 원치 않아서
   명시적으로 뺐다.
